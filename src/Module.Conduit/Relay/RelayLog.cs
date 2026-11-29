@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit.Relay;
+namespace Cdax.Conduit.Relay;
 
 /// <summary>Compile-time logging for the relay module. Never log the relay URL, the room or any frame content.</summary>
 internal static partial class RelayLog

@@ -1,4 +1,4 @@
-namespace Module.Conduit.Security;
+namespace Cdax.Conduit.Security;
 
 /// <summary>
 /// Shipped ceilings for Conduit listener limits. Doc 49 section 5 and doc 32 section 7. These are floors, not settings:

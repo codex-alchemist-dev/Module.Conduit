@@ -1,4 +1,4 @@
-namespace Module.Conduit.Ssh;
+namespace Cdax.Conduit.Ssh;
 
 /// <summary>A running ssh child process, seen through its exit and the lines it prints on standard error.</summary>
 public interface ISshProcess

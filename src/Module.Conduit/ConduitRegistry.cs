@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// Starts the enabled modules, collects their offers and hands them to the pairing and client layers. Doc 39 section 1

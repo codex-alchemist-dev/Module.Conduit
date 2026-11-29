@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// Source of one reachability path: it discovers or obtains a way in (an address, a tunnel, a mapped port).

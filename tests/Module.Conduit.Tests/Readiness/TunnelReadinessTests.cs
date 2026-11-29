@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 
-namespace Module.Conduit.Tests.Readiness;
+namespace Cdax.Conduit.Tests.Readiness;
 
 public sealed class TunnelReadinessTests
 {

@@ -1,4 +1,4 @@
-namespace Module.Conduit.PeerToPeer;
+namespace Cdax.Conduit.PeerToPeer;
 
 /// <summary>One signaling message exchanged between two peers over a rendezvous channel (doc 39 work package 5).</summary>
 /// <param name="Kind">One of the <see cref="SignalKinds"/> values.</param>

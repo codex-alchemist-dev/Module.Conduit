@@ -1,6 +1,6 @@
-using Module.Conduit.Security;
+using Cdax.Conduit.Security;
 
-namespace Module.Conduit.Tests.Security;
+namespace Cdax.Conduit.Tests.Security;
 
 public sealed class ConduitAccessOptionsTests
 {

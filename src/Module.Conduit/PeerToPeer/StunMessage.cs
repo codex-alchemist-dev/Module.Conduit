@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Net;
 using System.Security.Cryptography;
 
-namespace Module.Conduit.PeerToPeer;
+namespace Cdax.Conduit.PeerToPeer;
 
 /// <summary>A STUN Binding Request ready to send, with the transaction id that its response must echo.</summary>
 /// <param name="Packet">Wire bytes: a 20-byte header and no attributes.</param>

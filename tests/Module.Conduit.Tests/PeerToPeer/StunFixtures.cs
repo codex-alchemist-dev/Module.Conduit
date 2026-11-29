@@ -1,9 +1,9 @@
 using System.Buffers.Binary;
 using System.Net;
 using System.Net.Sockets;
-using Module.Conduit.PeerToPeer;
+using Cdax.Conduit.PeerToPeer;
 
-namespace Module.Conduit.Tests.PeerToPeer;
+namespace Cdax.Conduit.Tests.PeerToPeer;
 
 /// <summary>Byte fixtures and independent encoders for the STUN tests. The encoders do not call the codec under test.</summary>
 internal static class StunFixtures

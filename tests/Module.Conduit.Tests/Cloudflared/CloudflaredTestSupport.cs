@@ -1,4 +1,4 @@
-namespace Module.Conduit.Tests.Cloudflared;
+namespace Cdax.Conduit.Tests.Cloudflared;
 
 /// <summary>Waiting helpers for the background supervisor. The clock is fake; these poll on real time.</summary>
 internal static class CloudflaredTestSupport

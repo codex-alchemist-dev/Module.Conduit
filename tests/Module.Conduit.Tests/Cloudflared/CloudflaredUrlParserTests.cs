@@ -1,6 +1,6 @@
-using Module.Conduit.Cloudflared;
+using Cdax.Conduit.Cloudflared;
 
-namespace Module.Conduit.Tests.Cloudflared;
+namespace Cdax.Conduit.Tests.Cloudflared;
 
 public sealed class CloudflaredUrlParserTests
 {

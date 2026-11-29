@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit.LanMdns;
+namespace Cdax.Conduit.LanMdns;
 
 /// <summary>Source of the host's candidate LAN IPv4 addresses. Tests use a fake.</summary>
 public interface ILanAddressSource

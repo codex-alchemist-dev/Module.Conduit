@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Net;
 
-namespace Module.Conduit.PeerToPeer;
+namespace Cdax.Conduit.PeerToPeer;
 
 /// <summary>A server-reflexive address: the public address and port that a STUN server saw for this host.</summary>
 /// <param name="Endpoint">The mapped address.</param>

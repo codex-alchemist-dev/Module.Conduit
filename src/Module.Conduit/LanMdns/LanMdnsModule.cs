@@ -3,7 +3,7 @@ using System.Text;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace Module.Conduit.LanMdns;
+namespace Cdax.Conduit.LanMdns;
 
 /// <summary>
 /// LAN discovery over mDNS (doc 39, section 2, catalogue row <c>lan-mdns</c>). Advertises <c>_bazaar._tcp.local</c> and

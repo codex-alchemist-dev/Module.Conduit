@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit.PeerToPeer;
+namespace Cdax.Conduit.PeerToPeer;
 
 /// <summary>
 /// Sends one STUN request to one server and returns the reply bytes, or null when nothing arrives in time. This is the

@@ -1,6 +1,6 @@
-using Module.Conduit;
+using Cdax.Conduit;
 
-namespace Module.Conduit.Tests.ManualPortForward;
+namespace Cdax.Conduit.Tests.ManualPortForward;
 
 /// <summary>Outside probe that returns a fixed answer or throws, and records its calls.</summary>
 internal sealed class FakeOutsideProbe(bool result = false, Exception? exception = null) : IOutsideProbe

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit.Ssh;
+namespace Cdax.Conduit.Ssh;
 
 /// <summary>Compile-time logging delegates for the ssh module. Never log the identity file path or contents, or ssh stderr.</summary>
 internal static partial class SshLog

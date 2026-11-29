@@ -1,7 +1,7 @@
 using System.Threading.Channels;
-using Module.Conduit.PeerToPeer;
+using Cdax.Conduit.PeerToPeer;
 
-namespace Module.Conduit.Tests.PeerToPeer;
+namespace Cdax.Conduit.Tests.PeerToPeer;
 
 /// <summary>
 /// One end of an in-memory rendezvous channel. Each end sends into one unbounded queue and receives from the other.

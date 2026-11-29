@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit.Relay;
+namespace Cdax.Conduit.Relay;
 
 /// <summary>
 /// Operator relay (doc 39 section 2, priority 50). The server opens an outbound WebSocket to a relay the operator runs,

@@ -1,4 +1,4 @@
-namespace Module.Conduit.Security;
+namespace Cdax.Conduit.Security;
 
 /// <summary>
 /// Per-listener request rate limits and failed-attempt lockout for Conduit listeners. Doc 39 section 3 (rate limits

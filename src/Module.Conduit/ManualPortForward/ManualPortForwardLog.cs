@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>Compile-time logging for the manual port forward module. Never log the probe URL or host.</summary>
 internal static partial class ManualPortForwardLog

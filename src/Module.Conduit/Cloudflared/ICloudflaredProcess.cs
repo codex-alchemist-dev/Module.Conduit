@@ -1,4 +1,4 @@
-namespace Module.Conduit.Cloudflared;
+namespace Cdax.Conduit.Cloudflared;
 
 /// <summary>A running cloudflared child process, seen through the lines it prints. Doc 39 section 2.</summary>
 public interface ICloudflaredProcess

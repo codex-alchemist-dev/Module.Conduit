@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit.LanMdns;
+namespace Cdax.Conduit.LanMdns;
 
 /// <summary>DNS record types and classes used by mDNS (RFC 1035, RFC 6762).</summary>
 public static class MdnsTypes

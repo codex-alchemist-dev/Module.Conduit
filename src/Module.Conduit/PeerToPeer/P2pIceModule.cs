@@ -1,4 +1,4 @@
-namespace Module.Conduit.PeerToPeer;
+namespace Cdax.Conduit.PeerToPeer;
 
 /// <summary>
 /// Peer-to-peer transport module, STUN stage only (doc 39 section 2, row <c>p2p-ice</c>). It gathers one

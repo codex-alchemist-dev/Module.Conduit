@@ -1,9 +1,9 @@
 using System.Net;
+using Cdax.Conduit.PeerToPeer;
+using Cdax.Conduit.Tests.Support;
 using Microsoft.Extensions.Time.Testing;
-using Module.Conduit.PeerToPeer;
-using Module.Conduit.Tests.Support;
 
-namespace Module.Conduit.Tests.PeerToPeer;
+namespace Cdax.Conduit.Tests.PeerToPeer;
 
 public sealed class P2pIceModuleTests
 {

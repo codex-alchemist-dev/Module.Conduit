@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// A transport module is what the operator enables and what a client sees. It wraps one provider (or none) and

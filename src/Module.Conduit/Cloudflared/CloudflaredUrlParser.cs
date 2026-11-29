@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Module.Conduit.Cloudflared;
+namespace Cdax.Conduit.Cloudflared;
 
 /// <summary>Reads the public host of a cloudflared quick tunnel from its output.</summary>
 public static partial class CloudflaredUrlParser

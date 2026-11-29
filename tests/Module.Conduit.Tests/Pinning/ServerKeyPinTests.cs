@@ -4,9 +4,9 @@ using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using Module.Conduit.Pinning;
+using Cdax.Conduit.Pinning;
 
-namespace Module.Conduit.Tests.Pinning;
+namespace Cdax.Conduit.Tests.Pinning;
 
 public sealed class ServerKeyPinTests
 {

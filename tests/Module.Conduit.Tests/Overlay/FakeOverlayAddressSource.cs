@@ -1,7 +1,7 @@
 using System.Net;
-using Module.Conduit;
+using Cdax.Conduit;
 
-namespace Module.Conduit.Tests.Overlay;
+namespace Cdax.Conduit.Tests.Overlay;
 
 /// <summary>Overlay address source that returns a fixed address, or throws a fixed exception.</summary>
 internal sealed class FakeOverlayAddressSource(IPAddress? address = null, Exception? error = null) : IOverlayAddressSource

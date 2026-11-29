@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>Builds the offers the overlay modules publish. Overlay offers are always <c>wss</c> with the pinned key.</summary>
 internal static class OverlayOffers

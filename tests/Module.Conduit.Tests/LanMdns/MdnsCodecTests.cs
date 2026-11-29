@@ -1,8 +1,8 @@
 using System.Net;
 using System.Text;
-using Module.Conduit.LanMdns;
+using Cdax.Conduit.LanMdns;
 
-namespace Module.Conduit.Tests.LanMdns;
+namespace Cdax.Conduit.Tests.LanMdns;
 
 public sealed class MdnsCodecTests
 {

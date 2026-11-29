@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>Result of a side-effect-free probe of a reachability path.</summary>
 /// <param name="Usable">True when the path looks usable from this host.</param>

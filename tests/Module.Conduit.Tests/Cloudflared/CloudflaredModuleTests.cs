@@ -1,9 +1,9 @@
 using System.ComponentModel;
+using Cdax.Conduit.Cloudflared;
+using Cdax.Conduit.Tests.Support;
 using Microsoft.Extensions.Time.Testing;
-using Module.Conduit.Cloudflared;
-using Module.Conduit.Tests.Support;
 
-namespace Module.Conduit.Tests.Cloudflared;
+namespace Cdax.Conduit.Tests.Cloudflared;
 
 public sealed class CloudflaredModuleTests
 {

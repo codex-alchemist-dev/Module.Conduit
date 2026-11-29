@@ -1,4 +1,4 @@
-namespace Module.Conduit.Cloudflared;
+namespace Cdax.Conduit.Cloudflared;
 
 /// <summary>
 /// Starts a cloudflared child process. The real implementation uses an argument list and never a shell. Tests

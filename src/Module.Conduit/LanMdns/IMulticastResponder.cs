@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit.LanMdns;
+namespace Cdax.Conduit.LanMdns;
 
 /// <summary>One datagram received on the mDNS group.</summary>
 /// <param name="Source">Sender address and port.</param>

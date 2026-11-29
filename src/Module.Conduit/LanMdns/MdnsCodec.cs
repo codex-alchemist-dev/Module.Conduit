@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
-namespace Module.Conduit.LanMdns;
+namespace Cdax.Conduit.LanMdns;
 
 /// <summary>
 /// DNS wire-format codec for the mDNS subset the host uses: header, questions and PTR, SRV, TXT and A records.

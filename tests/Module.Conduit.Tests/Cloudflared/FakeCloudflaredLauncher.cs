@@ -1,6 +1,6 @@
-using Module.Conduit.Cloudflared;
+using Cdax.Conduit.Cloudflared;
 
-namespace Module.Conduit.Tests.Cloudflared;
+namespace Cdax.Conduit.Tests.Cloudflared;
 
 /// <summary>One recorded call to <see cref="FakeCloudflaredLauncher.Start"/>.</summary>
 internal sealed record LaunchCall(string FileName, IReadOnlyList<string> Arguments, IReadOnlyDictionary<string, string> Environment);

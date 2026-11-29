@@ -1,7 +1,7 @@
-using Module.Conduit;
-using Module.Conduit.Tests.Support;
+using Cdax.Conduit;
+using Cdax.Conduit.Tests.Support;
 
-namespace Module.Conduit.Tests.Contract;
+namespace Cdax.Conduit.Tests.Contract;
 
 public sealed class OfferRulesTests
 {

@@ -1,7 +1,7 @@
 using System.Threading.Channels;
-using Module.Conduit.Ssh;
+using Cdax.Conduit.Ssh;
 
-namespace Module.Conduit.Tests.Ssh;
+namespace Cdax.Conduit.Tests.Ssh;
 
 /// <summary>One recorded call to <see cref="FakeSshProcessLauncher.Start"/>.</summary>
 internal sealed record SshLaunchCall(string FileName, IReadOnlyList<string> Arguments);

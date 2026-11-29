@@ -13,8 +13,6 @@
     <Copyright>Copyright (c) 2026 The Bazaar Authors</Copyright>
     <RepositoryUrl>https://github.com/codex-alchemist-dev/Module.Conduit</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <!-- CA1716: the owner-chosen namespace root "Module" is a VB keyword; kept on purpose (Module.Conduit, owner naming 2026-11-29). -->
-    <NoWarn>$(NoWarn);CA1716</NoWarn>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
   </PropertyGroup>
 </Project>

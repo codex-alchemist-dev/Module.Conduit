@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
 using System.Threading.Channels;
-using Module.Conduit.Relay;
+using Cdax.Conduit.Relay;
 
-namespace Module.Conduit.Tests.Relay;
+namespace Cdax.Conduit.Tests.Relay;
 
 /// <summary>In-memory relay socket. Inbound messages are queued by the test; a null message means the relay closed.</summary>
 internal sealed class FakeRelaySocket(Exception? connectError = null) : IRelaySocket

@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// Checks from outside the host that a public address reaches this server. The probe fetches a URL served from the

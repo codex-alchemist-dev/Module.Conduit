@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// Manual port forward (doc 39 section 2, priority 20). The operator enters a public host and port that the router or

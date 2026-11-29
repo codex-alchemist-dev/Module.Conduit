@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// Operator-run WireGuard interface (doc 39 section 2, priority 41). The host does not manage the interface. The operator

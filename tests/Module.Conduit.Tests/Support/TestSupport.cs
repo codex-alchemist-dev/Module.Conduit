@@ -1,8 +1,8 @@
+using Cdax.Conduit;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using Module.Conduit;
 
-namespace Module.Conduit.Tests.Support;
+namespace Cdax.Conduit.Tests.Support;
 
 /// <summary>Settings backed by a dictionary. Missing keys return the default.</summary>
 internal sealed class DictionarySettings(IDictionary<string, object> values) : IConduitSettings

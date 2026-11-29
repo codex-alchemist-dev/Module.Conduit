@@ -1,7 +1,7 @@
 using System.Threading.Channels;
-using Module.Conduit.Cloudflared;
+using Cdax.Conduit.Cloudflared;
 
-namespace Module.Conduit.Tests.Cloudflared;
+namespace Cdax.Conduit.Tests.Cloudflared;
 
 /// <summary>A cloudflared process that the test drives: it prints lines and exits when told to.</summary>
 internal sealed class FakeCloudflaredProcess : ICloudflaredProcess

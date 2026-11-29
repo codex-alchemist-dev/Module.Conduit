@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace Module.Conduit.Cloudflared;
+namespace Cdax.Conduit.Cloudflared;
 
 /// <summary>
 /// Cloudflare Tunnel transport (doc 39 section 2, priority 30, off by default). Runs <c>cloudflared</c> as a child

@@ -1,9 +1,9 @@
 using System.Net;
-using Module.Conduit;
-using Module.Conduit.LanMdns;
-using Module.Conduit.Tests.Support;
+using Cdax.Conduit;
+using Cdax.Conduit.LanMdns;
+using Cdax.Conduit.Tests.Support;
 
-namespace Module.Conduit.Tests.LanMdns;
+namespace Cdax.Conduit.Tests.LanMdns;
 
 public sealed class LanMdnsModuleTests
 {

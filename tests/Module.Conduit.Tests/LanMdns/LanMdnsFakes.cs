@@ -1,8 +1,8 @@
 using System.Net;
 using System.Net.Sockets;
-using Module.Conduit.LanMdns;
+using Cdax.Conduit.LanMdns;
 
-namespace Module.Conduit.Tests.LanMdns;
+namespace Cdax.Conduit.Tests.LanMdns;
 
 /// <summary>Socket fake: records what is sent and lets a test deliver a datagram. Never binds a real socket.</summary>
 internal sealed class FakeMulticastResponder(bool failStart = false) : IMulticastResponder

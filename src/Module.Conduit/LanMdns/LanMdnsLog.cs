@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit.LanMdns;
+namespace Cdax.Conduit.LanMdns;
 
 /// <summary>Compile-time logging delegates for the lan-mdns module. Never log addresses of tunnels, keys or secrets.</summary>
 internal static partial class LanMdnsLog

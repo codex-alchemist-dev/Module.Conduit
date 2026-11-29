@@ -1,4 +1,4 @@
-namespace Module.Conduit.Security;
+namespace Cdax.Conduit.Security;
 
 /// <summary>Whether a Conduit listener admits a request or records an attempt as allowed.</summary>
 public enum ConduitAccessVerdict

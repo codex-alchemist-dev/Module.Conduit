@@ -1,7 +1,7 @@
 using System.Net;
-using Module.Conduit.PeerToPeer;
+using Cdax.Conduit.PeerToPeer;
 
-namespace Module.Conduit.Tests.PeerToPeer;
+namespace Cdax.Conduit.Tests.PeerToPeer;
 
 /// <summary>Scripted STUN transport. Records every server asked and answers with <paramref name="respond"/>.</summary>
 internal sealed class FakeStunTransport(Func<IPEndPoint, byte[], byte[]?> respond) : IStunTransport

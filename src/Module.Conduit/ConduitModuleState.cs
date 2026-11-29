@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>Lifecycle state of one transport module, shown in the admin panel.</summary>
 public enum ConduitModuleState

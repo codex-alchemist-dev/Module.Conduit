@@ -1,7 +1,7 @@
+using Cdax.Conduit.Security;
 using Microsoft.Extensions.Time.Testing;
-using Module.Conduit.Security;
 
-namespace Module.Conduit.Tests.Security;
+namespace Cdax.Conduit.Tests.Security;
 
 public sealed class ConduitAccessGuardTests
 {

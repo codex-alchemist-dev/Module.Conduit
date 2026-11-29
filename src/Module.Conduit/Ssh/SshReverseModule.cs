@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Globalization;
 
-namespace Module.Conduit.Ssh;
+namespace Cdax.Conduit.Ssh;
 
 /// <summary>
 /// SSH reverse tunnel (doc 39 section 2, priority 75, off by default). Runs <c>ssh -N -R</c> from this host to an

@@ -1,8 +1,8 @@
 using System.Buffers.Binary;
 using System.Net;
-using Module.Conduit.PeerToPeer;
+using Cdax.Conduit.PeerToPeer;
 
-namespace Module.Conduit.Tests.PeerToPeer;
+namespace Cdax.Conduit.Tests.PeerToPeer;
 
 public sealed class StunMessageTests
 {

@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>Checks that an offer respects the shipped floors of doc 39 section 3.</summary>
 public static class ConduitOfferRules

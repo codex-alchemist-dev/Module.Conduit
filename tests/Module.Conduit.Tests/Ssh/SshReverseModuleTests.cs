@@ -1,9 +1,9 @@
+using Cdax.Conduit.Ssh;
+using Cdax.Conduit.Tests.Cloudflared;
+using Cdax.Conduit.Tests.Support;
 using Microsoft.Extensions.Time.Testing;
-using Module.Conduit.Ssh;
-using Module.Conduit.Tests.Cloudflared;
-using Module.Conduit.Tests.Support;
 
-namespace Module.Conduit.Tests.Ssh;
+namespace Cdax.Conduit.Tests.Ssh;
 
 public sealed class SshReverseModuleTests
 {

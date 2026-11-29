@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// Source of the host's address on an overlay network. The Tailscale module asks the Tailscale CLI; tests use a fake.

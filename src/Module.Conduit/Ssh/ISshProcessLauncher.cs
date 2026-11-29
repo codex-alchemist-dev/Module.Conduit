@@ -1,4 +1,4 @@
-namespace Module.Conduit.Ssh;
+namespace Cdax.Conduit.Ssh;
 
 /// <summary>
 /// Starts an ssh child process. The real implementation uses an argument list and never a shell. Tests replace it,

@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
-namespace Module.Conduit.Pinning;
+namespace Cdax.Conduit.Pinning;
 
 /// <summary>
 /// Client-side check of the server key pin (doc 39 section 3, doc 32 section 2). The pin is the SHA-256 of the server

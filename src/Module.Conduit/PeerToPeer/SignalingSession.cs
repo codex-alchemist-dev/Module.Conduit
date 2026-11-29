@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit.PeerToPeer;
+namespace Cdax.Conduit.PeerToPeer;
 
 /// <summary>A pair of endpoints that the two peers can try: our reflexive address and the peer's candidate.</summary>
 /// <param name="Local">Our server-reflexive endpoint.</param>

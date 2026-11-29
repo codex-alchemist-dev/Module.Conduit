@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// What a client receives for one way to reach the server. Carries no credentials and no principal names.

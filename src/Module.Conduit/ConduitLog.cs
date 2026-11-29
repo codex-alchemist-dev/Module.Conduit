@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>Compile-time logging delegates for the transport layer. Never pass secrets as arguments.</summary>
 internal static partial class ConduitLog

@@ -1,4 +1,4 @@
-namespace Module.Conduit.Relay;
+namespace Cdax.Conduit.Relay;
 
 /// <summary>
 /// One outbound connection to a relay. This is the seam the relay module uses; the real implementation is

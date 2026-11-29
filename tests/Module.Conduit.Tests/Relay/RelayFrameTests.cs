@@ -1,6 +1,6 @@
-using Module.Conduit.Relay;
+using Cdax.Conduit.Relay;
 
-namespace Module.Conduit.Tests.Relay;
+namespace Cdax.Conduit.Tests.Relay;
 
 public sealed class RelayFrameTests
 {

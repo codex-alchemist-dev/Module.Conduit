@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Module.Conduit.Relay;
+namespace Cdax.Conduit.Relay;
 
 /// <summary>
 /// A control message exchanged with the relay. The relay forwards client bytes separately; frames carry only control

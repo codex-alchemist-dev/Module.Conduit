@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit.LanMdns;
+namespace Cdax.Conduit.LanMdns;
 
 /// <summary>
 /// Builds the mDNS answers and announcements for one service instance. Pure: it never touches a socket, so the module

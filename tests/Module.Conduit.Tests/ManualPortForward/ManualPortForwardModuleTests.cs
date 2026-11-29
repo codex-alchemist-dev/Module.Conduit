@@ -1,7 +1,7 @@
-using Module.Conduit;
-using Module.Conduit.Tests.Support;
+using Cdax.Conduit;
+using Cdax.Conduit.Tests.Support;
 
-namespace Module.Conduit.Tests.ManualPortForward;
+namespace Cdax.Conduit.Tests.ManualPortForward;
 
 public sealed class ManualPortForwardModuleTests
 {

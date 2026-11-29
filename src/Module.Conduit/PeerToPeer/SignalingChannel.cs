@@ -1,4 +1,4 @@
-namespace Module.Conduit.PeerToPeer;
+namespace Cdax.Conduit.PeerToPeer;
 
 /// <summary>
 /// The path that carries signaling messages between two peers, for example the relay or a paired device. The

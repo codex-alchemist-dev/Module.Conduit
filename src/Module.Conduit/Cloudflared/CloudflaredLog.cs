@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Module.Conduit.Cloudflared;
+namespace Cdax.Conduit.Cloudflared;
 
 /// <summary>Compile-time log messages for the cloudflared module. Never log the tunnel token or process output.</summary>
 internal static partial class CloudflaredLog

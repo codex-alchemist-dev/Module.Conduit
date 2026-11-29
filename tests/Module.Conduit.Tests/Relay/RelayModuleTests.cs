@@ -1,8 +1,8 @@
+using Cdax.Conduit.Relay;
+using Cdax.Conduit.Tests.Support;
 using Microsoft.Extensions.Time.Testing;
-using Module.Conduit.Relay;
-using Module.Conduit.Tests.Support;
 
-namespace Module.Conduit.Tests.Relay;
+namespace Cdax.Conduit.Tests.Relay;
 
 public sealed class RelayModuleTests
 {

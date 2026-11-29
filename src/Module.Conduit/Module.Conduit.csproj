@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <RootNamespace>Module.Conduit</RootNamespace>
+    <RootNamespace>Cdax.Conduit</RootNamespace>
     <AssemblyName>Module.Conduit</AssemblyName>
   </PropertyGroup>
 </Project>

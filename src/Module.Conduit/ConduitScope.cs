@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// How far a transport path reaches. Doc 39 section 1. Only <see cref="Loopback"/> may carry plain <c>ws://</c>.

@@ -1,4 +1,4 @@
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>Timing for <see cref="TunnelReadiness"/>. Defaults come from the live quick-tunnel spike (C2).</summary>
 /// <param name="Window">Total time to keep trying before giving up. A fresh quick tunnel answered after about 65 s.</param>

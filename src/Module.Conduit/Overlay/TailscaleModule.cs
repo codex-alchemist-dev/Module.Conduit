@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Module.Conduit;
+namespace Cdax.Conduit;
 
 /// <summary>
 /// Tailscale or Headscale overlay (doc 39 section 2, priority 40). Publishes one <c>wss</c> offer on the host's overlay

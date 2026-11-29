@@ -1,8 +1,8 @@
 using System.Net;
+using Cdax.Conduit.PeerToPeer;
 using Microsoft.Extensions.Time.Testing;
-using Module.Conduit.PeerToPeer;
 
-namespace Module.Conduit.Tests.PeerToPeer;
+namespace Cdax.Conduit.Tests.PeerToPeer;
 
 public sealed class SignalingSessionTests
 {
