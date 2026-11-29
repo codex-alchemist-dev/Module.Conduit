@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Module.Conduit/Module.Conduit.csproj" />
+  <Project Path="tests/Module.Conduit.Tests/Module.Conduit.Tests.csproj" />
+</Solution>
