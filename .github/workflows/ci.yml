@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.tfm }})
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.advisory }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sdk: '10.0.x', quality: 'ga', tfm: 'net10.0', advisory: false, extra: '' }
+          - { sdk: '11.0.x', quality: 'ga', tfm: 'net11.0', advisory: false, extra: '' }
+          - { sdk: '12.0.x', quality: 'preview', tfm: 'net12.0', advisory: true, extra: '-p:IncludeNet12=true' }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - id: setup
+        uses: actions/setup-dotnet@v4
+        continue-on-error: ${{ matrix.advisory }}
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+          dotnet-quality: ${{ matrix.quality }}
+
+      # global.json pins the .NET 11 SDK. Other rows keep only its test runner setting, so they use the installed SDK.
+      - name: Drop the SDK pin for non-11 rows (keep the test runner)
+        if: matrix.tfm != 'net11.0'
+        run: |
+          cat > global.json <<'JSON'
+          {
+            "test": { "runner": "Microsoft.Testing.Platform" }
+          }
+          JSON
+
+      - name: Build
+        if: matrix.advisory == false || steps.setup.outcome == 'success'
+        run: dotnet build Module.Conduit.slnx -c Release -p:TargetFrameworks=${{ matrix.tfm }} ${{ matrix.extra }}
+
+      - name: Test
+        if: matrix.advisory == false || steps.setup.outcome == 'success'
+        run: dotnet test tests/Module.Conduit.Tests -c Release -p:TargetFrameworks=${{ matrix.tfm }} ${{ matrix.extra }}
+
+      - name: Format check (.NET 11 row only)
+        if: matrix.tfm == 'net11.0'
+        run: dotnet format Module.Conduit.slnx --verify-no-changes
