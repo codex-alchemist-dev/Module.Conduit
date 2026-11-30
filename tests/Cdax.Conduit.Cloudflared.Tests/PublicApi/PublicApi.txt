@@ -1,0 +1,22 @@
+static class Cdax.Conduit.Cloudflared.CloudflaredManifest
+    property Definition
+class Cdax.Conduit.Cloudflared.CloudflaredModule
+    ctor .ctor
+    event StatusChanged
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status
+static class Cdax.Conduit.Cloudflared.CloudflaredUrlParser
+    method TryParseQuickTunnelHost
+interface Cdax.Conduit.Cloudflared.ICloudflaredLauncher
+    method Start
+interface Cdax.Conduit.Cloudflared.ICloudflaredProcess
+    method Kill
+    property Exited
+    property StandardErrorLines
+    property StandardOutputLines

@@ -1,0 +1,100 @@
+record Cdax.Conduit.P2p.CandidatePair
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Local
+    property Remote
+interface Cdax.Conduit.P2p.IRendezvousChannel
+    method ReceiveAsync
+    method SendAsync
+interface Cdax.Conduit.P2p.IStunTransport
+    method ExchangeAsync
+class Cdax.Conduit.P2p.P2pIceModule
+    ctor .ctor
+    event StatusChanged
+    field ModuleId
+    field NoStunServersReason
+    field SignalingNotConfiguredReason
+    field SignalingReadyReason
+    field StunServersKey
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property LastReflexive
+    property Priority
+    property Scope
+    property Status
+static class Cdax.Conduit.P2p.P2pManifest
+    property Definition
+static class Cdax.Conduit.P2p.SignalKinds
+    field Answer
+    field Candidate
+    field End
+    field Offer
+    method IsKnown
+record Cdax.Conduit.P2p.SignalMessage
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Kind
+    property Payload
+    property SessionId
+static class Cdax.Conduit.P2p.SignalingCodec
+    method Encode
+    method TryDecode
+record Cdax.Conduit.P2p.SignalingResult
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Pair
+    property Reason
+class Cdax.Conduit.P2p.SignalingSession
+    ctor .ctor
+    field NoPeerCandidateReason
+    field TimeoutReason
+    method ExchangeCandidatesAsync
+record Cdax.Conduit.P2p.StunBindingRequest
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Packet
+    property TransactionId
+record Cdax.Conduit.P2p.StunGatherResult
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Candidate
+    property Reason
+class Cdax.Conduit.P2p.StunGatherer
+    ctor .ctor
+    field NoStunResponseReason
+    method GatherAsync
+static class Cdax.Conduit.P2p.StunMessage
+    field BindingRequestType
+    field BindingSuccessResponseType
+    field HeaderLength
+    field MagicCookie
+    field TransactionIdLength
+    method CreateBindingRequest
+    method ReadMappedAddress
+record Cdax.Conduit.P2p.StunReflexiveCandidate
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Endpoint
+    property GatheredAt
+    property Server

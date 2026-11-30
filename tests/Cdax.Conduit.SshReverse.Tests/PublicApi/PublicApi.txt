@@ -1,0 +1,19 @@
+interface Cdax.Conduit.SshReverse.ISshProcess
+    method Kill
+    property Exited
+    property StandardErrorLines
+interface Cdax.Conduit.SshReverse.ISshProcessLauncher
+    method Start
+static class Cdax.Conduit.SshReverse.SshReverseManifest
+    property Definition
+class Cdax.Conduit.SshReverse.SshReverseModule
+    ctor .ctor
+    event StatusChanged
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeNet12)' == 'true'">net10.0;net11.0;net12.0</TargetFrameworks>
+    <RootNamespace>Cdax.Conduit.LanMdns</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cdax.Conduit\Cdax.Conduit.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Only on net10.0: net11.0 gets these from its shared framework, and an explicit reference there is pruned with NU1510. -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Condition="'$(TargetFramework)' == 'net10.0'" />
+  </ItemGroup>
+</Project>

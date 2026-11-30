@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Cdax.Conduit/Cdax.Conduit.csproj" />
+    <Project Path="src/Cdax.Conduit.Cloudflared/Cdax.Conduit.Cloudflared.csproj" />
+    <Project Path="src/Cdax.Conduit.LanMdns/Cdax.Conduit.LanMdns.csproj" />
+    <Project Path="src/Cdax.Conduit.P2p/Cdax.Conduit.P2p.csproj" />
+    <Project Path="src/Cdax.Conduit.SshReverse/Cdax.Conduit.SshReverse.csproj" />
+    <Project Path="src/Cdax.Conduit.Tailscale/Cdax.Conduit.Tailscale.csproj" />
+    <Project Path="src/Cdax.Conduit.WireGuard/Cdax.Conduit.WireGuard.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Cdax.Conduit.Tests/Cdax.Conduit.Tests.csproj" />
+    <Project Path="tests/Cdax.Conduit.Cloudflared.Tests/Cdax.Conduit.Cloudflared.Tests.csproj" />
+    <Project Path="tests/Cdax.Conduit.LanMdns.Tests/Cdax.Conduit.LanMdns.Tests.csproj" />
+    <Project Path="tests/Cdax.Conduit.P2p.Tests/Cdax.Conduit.P2p.Tests.csproj" />
+    <Project Path="tests/Cdax.Conduit.SshReverse.Tests/Cdax.Conduit.SshReverse.Tests.csproj" />
+    <Project Path="tests/Cdax.Conduit.Tailscale.Tests/Cdax.Conduit.Tailscale.Tests.csproj" />
+    <Project Path="tests/Cdax.Conduit.WireGuard.Tests/Cdax.Conduit.WireGuard.Tests.csproj" />
+  </Folder>
+</Solution>

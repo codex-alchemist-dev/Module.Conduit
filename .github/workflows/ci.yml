@@ -44,12 +44,12 @@ jobs:
 
       - name: Build
         if: matrix.advisory == false || steps.setup.outcome == 'success'
-        run: dotnet build Module.Conduit.slnx -c Release -p:TargetFrameworks=${{ matrix.tfm }} ${{ matrix.extra }}
+        run: dotnet build Cdax.Conduit.slnx -c Release -p:TargetFrameworks=${{ matrix.tfm }} ${{ matrix.extra }}
 
       - name: Test
         if: matrix.advisory == false || steps.setup.outcome == 'success'
-        run: dotnet test tests/Module.Conduit.Tests -c Release -p:TargetFrameworks=${{ matrix.tfm }} ${{ matrix.extra }}
+        run: dotnet test Cdax.Conduit.slnx -c Release -p:TargetFrameworks=${{ matrix.tfm }} ${{ matrix.extra }}
 
       - name: Format check (.NET 11 row only)
         if: matrix.tfm == 'net11.0'
-        run: dotnet format Module.Conduit.slnx --verify-no-changes
+        run: dotnet format Cdax.Conduit.slnx --verify-no-changes
