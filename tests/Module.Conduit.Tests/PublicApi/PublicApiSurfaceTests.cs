@@ -12,8 +12,22 @@ public sealed class PublicApiSurfaceTests
 {
     private static readonly Assembly _library = typeof(ConduitRegistry).Assembly;
 
-    private static readonly string _snapshotPath = Path.Combine(
-        Path.GetDirectoryName(ThisFile()) ?? ".", "PublicApi.txt");
+    private static readonly string _snapshotPath = FindSnapshot();
+
+    // The compile-time file path is rewritten by deterministic builds in CI, so walk up from the test output to the checked-in file.
+    private static string FindSnapshot()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+        {
+            var candidate = Path.Combine(dir.FullName, "tests", "Module.Conduit.Tests", "PublicApi", "PublicApi.txt");
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        return Path.Combine(Path.GetDirectoryName(ThisFile()) ?? ".", "PublicApi.txt");
+    }
 
     [Fact]
     public void Public_surface_matches_the_checked_in_snapshot()
