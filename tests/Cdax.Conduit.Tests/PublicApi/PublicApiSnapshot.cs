@@ -12,6 +12,7 @@ internal static class PublicApiSnapshot
     public static void Verify(Assembly library, string snapshotPath)
     {
         var actual = PublicSurface(library);
+        snapshotPath = Resolve(snapshotPath);
 
         if (Environment.GetEnvironmentVariable("CDAX_CONDUIT_WRITE_API") == "1")
         {
@@ -20,6 +21,37 @@ internal static class PublicApiSnapshot
 
         var expected = File.ReadAllLines(snapshotPath);
         Assert.Equal(expected, actual);
+    }
+
+    /// <summary>
+    /// A deterministic CI build rewrites <c>[CallerFilePath]</c> to <c>/_/...</c>, so the checked-in path may not exist. Then the
+    /// part from <c>tests/</c> onward is looked up from the test assembly folder upward.
+    /// </summary>
+    private static string Resolve(string snapshotPath)
+    {
+        if (File.Exists(snapshotPath) || Environment.GetEnvironmentVariable("CDAX_CONDUIT_WRITE_API") == "1" && Directory.Exists(Path.GetDirectoryName(snapshotPath)))
+        {
+            return snapshotPath;
+        }
+
+        var normalized = snapshotPath.Replace('\\', '/');
+        var index = normalized.LastIndexOf("/tests/", StringComparison.Ordinal);
+        if (index < 0)
+        {
+            return snapshotPath;
+        }
+
+        var relative = normalized[(index + 1)..];
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+        {
+            var candidate = Path.Combine(dir.FullName, relative);
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        return snapshotPath;
     }
 
     public static string[] OutsideNamespace(Assembly library, string prefix) =>
