@@ -121,5 +121,5 @@ dotnet test -c Release
 dotnet format --verify-no-changes
 ```
 
-Targets: .NET 10 (LTS) and .NET 11 (stable). .NET 12 (preview) builds are advisory and run only when the preview SDK
-is installed. License: AGPL-3.0-only.
+Targets: .NET 11 (current stable) and the .NET 12 preview (advisory; runs only when the preview SDK
+is installed). License: AGPL-3.0-only.
