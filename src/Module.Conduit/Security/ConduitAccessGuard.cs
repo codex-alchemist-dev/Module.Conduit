@@ -13,13 +13,14 @@ public sealed class ConduitAccessGuard
 
     private readonly ConduitAccessOptions _options;
     private readonly TimeProvider _time;
+    private readonly IConduitLimitCounter? _counter;
     private readonly TimeSpan _pruneInterval;
     private readonly Dictionary<(string ListenerId, string ClientKey), ClientState> _states = new();
     private readonly Lock _gate = new();
     private DateTimeOffset _nextPrune;
 
     /// <summary>Creates a guard. Options that are invalid or looser than the shipped floor are rejected.</summary>
-    public ConduitAccessGuard(ConduitAccessOptions options, TimeProvider? timeProvider = null)
+    public ConduitAccessGuard(ConduitAccessOptions options, TimeProvider? timeProvider = null, IConduitLimitCounter? counter = null)
     {
         ArgumentNullException.ThrowIfNull(options);
 
@@ -30,6 +31,7 @@ public sealed class ConduitAccessGuard
         }
 
         _options = options;
+        _counter = counter;
         _time = timeProvider ?? TimeProvider.System;
         _pruneInterval = options.RequestWindow > options.FailureWindow ? options.RequestWindow : options.FailureWindow;
         _nextPrune = _time.GetUtcNow() + _pruneInterval;
@@ -56,6 +58,17 @@ public sealed class ConduitAccessGuard
     /// Denied requests are not counted, so retrying at <see cref="ConduitAccessDecision.RetryAfter"/> succeeds.
     /// </summary>
     public ConduitAccessDecision TryAdmitRequest(string listenerId, string clientKey)
+    {
+        var decision = AdmitCore(listenerId, clientKey);
+        if (!decision.IsAllowed)
+        {
+            Count(decision.Reason == ConduitDenyReason.LockedOut ? ConduitLimitEventKind.LockedOut : ConduitLimitEventKind.RateLimited);
+        }
+
+        return decision;
+    }
+
+    private ConduitAccessDecision AdmitCore(string listenerId, string clientKey)
     {
         ValidateKey(listenerId, clientKey);
 
@@ -90,6 +103,30 @@ public sealed class ConduitAccessGuard
     /// time left in the lockout. While a lockout is active, results are refused and do not change its length.
     /// </summary>
     public ConduitAccessDecision RecordAuthResult(string listenerId, string clientKey, bool success)
+    {
+        var decision = RecordCore(listenerId, clientKey, success);
+        if (!decision.IsAllowed)
+        {
+            Count(ConduitLimitEventKind.LockedOut);
+        }
+
+        return decision;
+    }
+
+    /// <summary>Counts a limit event through the counter port. A port that throws must not change the decision (the guard fails closed on its own state).</summary>
+    private void Count(ConduitLimitEventKind kind)
+    {
+        try
+        {
+            _counter?.Count(kind, null, ConduitLimitScope.Address);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            _ = ex;
+        }
+    }
+
+    private ConduitAccessDecision RecordCore(string listenerId, string clientKey, bool success)
     {
         ValidateKey(listenerId, clientKey);
 

@@ -420,11 +420,140 @@ enum Cdax.Conduit.Security.ConduitAccessVerdict
     field Allowed
     field Denied
     field value__
+class Cdax.Conduit.Security.ConduitAuthLockout
+    ctor .ctor
+    method CheckSignIn
+    method RecordResult
+    method Unlock
+    property Policy
+    property TrackedSubjectCount
 enum Cdax.Conduit.Security.ConduitDenyReason
     field LockedOut
     field None
     field RateLimited
     field value__
+enum Cdax.Conduit.Security.ConduitLimitEventKind
+    field AgentAuthFailure
+    field LockedOut
+    field LockoutStarted
+    field RateLimited
+    field StateTableFull
+    field Unlocked
+    field value__
+enum Cdax.Conduit.Security.ConduitLimitScope
+    field Account
+    field Address
+    field Global
+    field Principal
+    field value__
+record Cdax.Conduit.Security.ConduitLockoutEvent
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property At
+    property Duration
+    property Kind
+    property Level
+    property Principal
+    property Reason
+    property Scope
+    property Subject
+record Cdax.Conduit.Security.ConduitLockoutPolicy
+    ctor .ctor
+    method Clamped
+    method Equals
+    method GetHashCode
+    method ToString
+    method Validate
+    method ValidateAgainstFloor
+    property BaseLockout
+    property Cap
+    property MaxTrackedSubjects
+    property Shipped
+    property Threshold
+    property Window
+record Cdax.Conduit.Security.ConduitPrincipal
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Id
+    property IsOwner
+    property Kind
+enum Cdax.Conduit.Security.ConduitPrincipalKind
+    field Agent
+    field Device
+    field Human
+    field Module
+    field value__
+static class Cdax.Conduit.Security.ConduitRateFloor
+    field GlobalMultiplier
+    method MaxPerSecond
+struct Cdax.Conduit.Security.ConduitRateLimit
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Limit
+    property PerSecond
+    property Window
+record Cdax.Conduit.Security.ConduitRateLimitPolicy
+    ctor .ctor
+    method Clamped
+    method DefaultLimit
+    method Equals
+    method GetHashCode
+    method GlobalLimit
+    method SourceLimit
+    method ToString
+    method Validate
+    method ValidateAgainstFloor
+    method With
+    property GlobalMultiplier
+    property MaxTrackedBuckets
+    property PerSource
+    property Shipped
+class Cdax.Conduit.Security.ConduitRateLimiter
+    ctor .ctor
+    method TryAcquire
+    property Policy
+    property TrackedBucketCount
+record Cdax.Conduit.Security.ConduitRateRequest
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property ClientAddress
+    property Principal
+    property Route
+enum Cdax.Conduit.Security.ConduitRouteClass
+    field FileUpload
+    field Read
+    field SignIn
+    field Streaming
+    field WebhookIngress
+    field Write
+    field value__
+record Cdax.Conduit.Security.ConduitSignInAttempt
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Account
+    property ClientAddress
+    property IsOwnerRecovery
+interface Cdax.Conduit.Security.IConduitLimitCounter
+    method Count
+interface Cdax.Conduit.Security.IConduitLockoutAudit
+    method Record
+interface Cdax.Conduit.Security.IConduitOwnerNotifier
+    method OwnerAccountLocked
 interface Cdax.Conduit.Ssh.ISshProcess
     method Kill
     property Exited
