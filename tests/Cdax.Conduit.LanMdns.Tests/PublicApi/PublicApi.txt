@@ -1,0 +1,133 @@
+record Cdax.Conduit.LanMdns.ARecordData
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Address
+    property Type
+interface Cdax.Conduit.LanMdns.ILanAddressSource
+    method GetLanAddresses
+interface Cdax.Conduit.LanMdns.IMulticastResponder
+    method SendAsync
+    method StartAsync
+static class Cdax.Conduit.LanMdns.LanMdnsManifest
+    property Definition
+class Cdax.Conduit.LanMdns.LanMdnsModule
+    ctor .ctor
+    event StatusChanged
+    field ModuleId
+    method DisposeAsync
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status
+record Cdax.Conduit.LanMdns.LanMdnsOptions
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    method Validate
+    property InstanceName
+    property ServiceType
+    property Version
+static class Cdax.Conduit.LanMdns.MdnsCodec
+    method Decode
+    method Encode
+record Cdax.Conduit.LanMdns.MdnsMessage
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Additionals
+    property Answers
+    property Authoritative
+    property Authorities
+    property Id
+    property IsResponse
+    property Questions
+record Cdax.Conduit.LanMdns.MdnsQuestion
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Class
+    property Name
+    property Type
+    property UnicastResponse
+record Cdax.Conduit.LanMdns.MdnsRecordData
+    method Equals
+    method GetHashCode
+    method ToString
+    property Type
+record Cdax.Conduit.LanMdns.MdnsResourceRecord
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property CacheFlush
+    property Class
+    property Data
+    property Name
+    property Ttl
+    property Type
+static class Cdax.Conduit.LanMdns.MdnsTypes
+    field A
+    field Any
+    field ClassIn
+    field PtrRecordType
+    field Srv
+    field TopBit
+    field Txt
+record Cdax.Conduit.LanMdns.MulticastDatagram
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Payload
+    property Source
+record Cdax.Conduit.LanMdns.PtrRecordData
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Target
+    property Type
+record Cdax.Conduit.LanMdns.RawRecordData
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Bytes
+    property RecordType
+    property Type
+record Cdax.Conduit.LanMdns.SrvRecordData
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Port
+    property Priority
+    property Target
+    property Type
+    property Weight
+record Cdax.Conduit.LanMdns.TxtRecordData
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Strings
+    property Type

@@ -1,0 +1,14 @@
+static class Cdax.Conduit.Tailscale.TailscaleManifest
+    property Definition
+class Cdax.Conduit.Tailscale.TailscaleModule
+    ctor .ctor
+    event StatusChanged
+    field PortKey
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status

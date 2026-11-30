@@ -1,26 +1,38 @@
-# Module.Conduit
+# Cdax.Conduit
 
 Remote-connectivity contracts and platform-neutral logic for a .NET host: LAN mDNS discovery, manual port forward,
 cloudflared and SSH reverse offers, relay framing, STUN and ICE signaling, server key pinning, offer rules and an
 access guard. The module reports which addresses a client may try. It does not run or configure tunnels itself.
 
-## What is in this repo
+## Projects
 
-- Contracts (`IConduitModule`, `IConduitProvider`, `ConduitOffer`, launcher and socket interfaces) and the logic
-  written against them.
-- Tests use in-memory fakes only. No network, process or clock beyond the injected fakes.
-- A public API snapshot (`tests/Module.Conduit.Tests/PublicApi/PublicApi.txt`). A change to the public surface fails
-  the snapshot test until it is regenerated on purpose with `MODULE_CONDUIT_WRITE_API=1`.
+| Project | Holds |
+|---|---|
+| `Cdax.Conduit` | The neutral core: contracts (`IConduitModule`, `IConduitProvider`, `ConduitOffer`), the registry, offer rules, readiness, the access guard, server key pinning, the manual port forward and relay modules, the overlay address contract, and `ConduitComponentManifest`. No provider code. |
+| `Cdax.Conduit.Cloudflared` | Cloudflare Tunnel module over a host-supplied launcher. |
+| `Cdax.Conduit.Tailscale` | Tailscale overlay module over a host-supplied address source. |
+| `Cdax.Conduit.WireGuard` | WireGuard overlay module. |
+| `Cdax.Conduit.SshReverse` | SSH reverse tunnel module over a host-supplied process launcher. |
+| `Cdax.Conduit.P2p` | STUN gathering, ICE signaling and the P2P module. |
+| `Cdax.Conduit.LanMdns` | LAN mDNS discovery. Needs `LanMdnsOptions` (service type and instance name) from the host. |
+
+A provider references only `Cdax.Conduit`, never another provider. Each provider exposes a `<Provider>Manifest.Definition`
+(`ConduitComponentManifest`: id, version, `DependsOn` the core, provided contract, default state) that the host maps onto
+its own module system. When a provider gets its own repository it is named `Conduit.Module.<Provider>`.
+
+Tests use in-memory fakes only. No network, process or clock beyond the injected fakes. Each project has a public API
+snapshot (`tests/<Project>.Tests/PublicApi/PublicApi.txt`). A change to a public surface fails its snapshot test until it
+is regenerated on purpose with `CDAX_CONDUIT_WRITE_API=1`.
 
 ## What is not in this repo
 
 Host providers stay with the host: the process launchers (cloudflared, SSH), the UDP and WebSocket transports, the
 HTTP outside probe, the system address sources and the Tailscale CLI source. The host also supplies the
-`IServiceCollection` wiring and the settings and setup bindings. Build the host side against this package.
+`IServiceCollection` wiring and the settings and setup bindings. Build the host side against these packages.
 
 ## Usage
 
-All public types live in the `Cdax.Conduit` namespace (the access guard is in `Cdax.Conduit.Security`).
+Core types live in the `Cdax.Conduit` namespace (the access guard is in `Cdax.Conduit.Security`). Each provider has its own namespace segment, for example `Cdax.Conduit.Cloudflared` or `Cdax.Conduit.LanMdns`.
 
 ### Start the modules
 
@@ -48,6 +60,20 @@ IReadOnlyList<ConduitOffer> offers = registry.CurrentOffers();
 `CurrentOffers()` returns the addresses a client may try, each with its `Scope`, `Uri`, `ServerKeyHash`, expiry and
 whether it `RequiresRelay`. The module never opens a tunnel itself. A host module that does (for example a cloudflared
 launcher) reports its state through `IConduitModule.Status` and the `StatusChanged` event.
+
+### Advertise over mDNS
+
+The mDNS module names no product. The host supplies the DNS-SD service type and the instance name; construction throws
+`ArgumentException` (naming `ServiceType` or `InstanceName`) when either is missing or malformed.
+
+```csharp
+using Cdax.Conduit.LanMdns;
+
+var options = new LanMdnsOptions(
+    ServiceType: "_conduit-sample._tcp.local",   // _name._tcp.local or _name._udp.local
+    InstanceName: "sample-host");
+var module = new LanMdnsModule(options, addressSource, responderFactory);
+```
 
 ### Read settings
 

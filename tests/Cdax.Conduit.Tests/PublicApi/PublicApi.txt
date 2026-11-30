@@ -1,0 +1,229 @@
+record Cdax.Conduit.ConduitComponentManifest
+    ctor .ctor
+    field ConduitFamily
+    field CoreId
+    method Deconstruct
+    method Equals
+    method ForProvider
+    method GetHashCode
+    method ToString
+    property Core
+    property DependsOn
+    property EnabledByDefault
+    property Family
+    property Id
+    property Provides
+    property Version
+record Cdax.Conduit.ConduitContext
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property LocalPort
+    property Logger
+    property ServerKeyHash
+    property Settings
+    property Time
+enum Cdax.Conduit.ConduitModuleState
+    field Degraded
+    field Disabled
+    field Failed
+    field Running
+    field Starting
+    field value__
+record Cdax.Conduit.ConduitOffer
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property ExpiresAt
+    property ModuleId
+    property RequiresRelay
+    property Scope
+    property ServerKeyHash
+    property TerminatesTls
+    property Uri
+    property Verified
+static class Cdax.Conduit.ConduitOfferRules
+    method Validate
+record Cdax.Conduit.ConduitProbeResult
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Candidates
+    property Reason
+    property Usable
+class Cdax.Conduit.ConduitRegistry
+    ctor .ctor
+    method CurrentOffers
+    method DisposeAsync
+    method Snapshot
+    method StartAsync
+    method StopAsync
+    property Modules
+enum Cdax.Conduit.ConduitScope
+    field Internet
+    field Lan
+    field Loopback
+    field Onion
+    field Overlay
+    field PeerToPeer
+    field Relay
+    field value__
+interface Cdax.Conduit.IConduitModule
+    event StatusChanged
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status
+interface Cdax.Conduit.IConduitProvider
+    method OpenAsync
+    method ProbeAsync
+    property Id
+    property Scope
+interface Cdax.Conduit.IConduitSettings
+    method Read
+interface Cdax.Conduit.IOutsideProbe
+    method ProbeAsync
+interface Cdax.Conduit.IOverlayAddressSource
+    method GetHostOverlayAddressAsync
+class Cdax.Conduit.ManualPortForwardModule
+    ctor .ctor
+    event StatusChanged
+    field ProbeUrlKey
+    field PublicHostKey
+    field PublicPortKey
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status
+record Cdax.Conduit.ModuleStatus
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property ModuleId
+    property Offers
+    property Reason
+    property State
+static class Cdax.Conduit.OverlayOffers
+    method Create
+    method IsValidPort
+static class Cdax.Conduit.Pinning.ServerKeyPin
+    field Prefix
+    field UnpinnedWarning
+    method ComputeHash
+    method CreatePinnedOptions
+    method Matches
+    method ValidatePinnedOffer
+interface Cdax.Conduit.Relay.IRelaySocket
+    method CloseAsync
+    method ConnectAsync
+    method ReceiveAsync
+    method SendAsync
+record Cdax.Conduit.Relay.RelayFrame
+    ctor .ctor
+    field RegisterType
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method Register
+    method ToString
+    property Room
+    property Type
+static class Cdax.Conduit.Relay.RelayFrameCodec
+    method Decode
+    method Encode
+class Cdax.Conduit.Relay.RelayModule
+    ctor .ctor
+    event StatusChanged
+    field RoomKey
+    field UrlKey
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status
+struct Cdax.Conduit.Security.ConduitAccessDecision
+    ctor .ctor
+    method Deconstruct
+    method Denied
+    method Equals
+    method GetHashCode
+    method ToString
+    property Allowed
+    property IsAllowed
+    property Reason
+    property RetryAfter
+    property Verdict
+static class Cdax.Conduit.Security.ConduitAccessFloor
+    field MaxFailureThreshold
+    field MaxLockoutCap
+    field MaxRequestsPerSecond
+class Cdax.Conduit.Security.ConduitAccessGuard
+    ctor .ctor
+    method RecordAuthResult
+    method TryAdmitRequest
+    property Options
+    property TrackedClientCount
+record Cdax.Conduit.Security.ConduitAccessOptions
+    ctor .ctor
+    method Equals
+    method GetHashCode
+    method ToString
+    method Validate
+    method ValidateAgainstFloor
+    property BaseLockout
+    property FailureThreshold
+    property FailureWindow
+    property MaxLockout
+    property RequestLimit
+    property RequestWindow
+    property Shipped
+enum Cdax.Conduit.Security.ConduitAccessVerdict
+    field Allowed
+    field Denied
+    field value__
+enum Cdax.Conduit.Security.ConduitDenyReason
+    field LockedOut
+    field None
+    field RateLimited
+    field value__
+static class Cdax.Conduit.TunnelReadiness
+    method WaitAsync
+record Cdax.Conduit.TunnelReadinessOptions
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Default
+    property FirstDelay
+    property MaxDelay
+    property Window
+record Cdax.Conduit.TunnelReadinessResult
+    ctor .ctor
+    method Deconstruct
+    method Equals
+    method GetHashCode
+    method ToString
+    property Attempts
+    property Elapsed
+    property LastError
+    property Reachable

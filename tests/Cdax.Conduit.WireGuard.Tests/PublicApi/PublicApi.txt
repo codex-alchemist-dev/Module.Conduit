@@ -1,0 +1,15 @@
+static class Cdax.Conduit.WireGuard.WireGuardManifest
+    property Definition
+class Cdax.Conduit.WireGuard.WireGuardModule
+    ctor .ctor
+    event StatusChanged
+    field AddressKey
+    field PortKey
+    method StartAsync
+    method StopAsync
+    property DefaultEnabled
+    property DisplayName
+    property Id
+    property Priority
+    property Scope
+    property Status

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeNet12)' == 'true'">net10.0;net11.0;net12.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Cdax.Conduit.SshReverse.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Cdax.Conduit.SshReverse\Cdax.Conduit.SshReverse.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Shared fakes, compiled into each provider test project so no test-only package is needed. -->
+    <Compile Include="..\Cdax.Conduit.Tests\Support\TestSupport.cs" Link="Support\TestSupport.cs" />
+    <Compile Include="..\Cdax.Conduit.Tests\PublicApi\PublicApiSnapshot.cs" Link="PublicApi\PublicApiSnapshot.cs" />
+    <Compile Include="..\Cdax.Conduit.Tests\Support\AsyncTestSupport.cs" Link="Support\AsyncTestSupport.cs" />
+  </ItemGroup>
+</Project>
